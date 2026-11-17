@@ -71,7 +71,7 @@ g   = 9.8;
 dm  = 0.550061;
 dmc = 1.06911;
 Mm  = 18.911;
-Mc  = 150.6;
+Mc  = 0.6;
 Im = 6.69606;
 Ic = 168.015;
 fm = 0.002;
@@ -82,7 +82,7 @@ IShaft = 1.778e7;
 %valores de simulacion
 tsSimulacion = 0.0001;
 %Valores del motor
-relacionEngranajes = 100.0/1.0; % dientes salida/dientes entrada
+relacionEngranajes = 50.0/1.0; % dientes salida/dientes entrada
 Rm = 1.55;% resistencia de armadura
 Lm = 4.3/1000;% inductancia armadura
 Jm = gramsCM2ToKgMeters2(12358.5);%inercia rotacional motor

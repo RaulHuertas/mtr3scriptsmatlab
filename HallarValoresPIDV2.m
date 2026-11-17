@@ -71,14 +71,14 @@ csvwrite('PIDVelocidadSim2.csv',soluciones2);
 K_ZG_W_Elegido = 80.0;
 T_ZG_W_Elegido = (0.0182-0.00621);
 P_W =  0.6*K_ZG_W_Elegido*factorReductorDeEsfuerzo;
-I_W =  0.5*T_ZG_W_Elegido;
+I_W =  0.5*T_ZG_W_Elegido*0;
 D_W = 0.12*T_ZG_W_Elegido*0;
 figure(1)
-step(feedback(K_ZG_W_Elegido*(1)*motor,1),10)
+%step(feedback(K_ZG_W_Elegido*(1)*motor,1),10)
 
 motorConPIDVelocidad = feedback(pidController(P_W,I_W,D_W,s)*motor,1);
-figure(2)
-step(motorConPIDVelocidad, 10)
+%figure(2)
+%step(motorConPIDVelocidad, 10)
 
 
 
@@ -146,13 +146,13 @@ KCriticaPosicion = 327.5;
 K_ZG_Pos_Elegido = 500.5;
 T_ZG_Pos_Elegido = (0.0255-0.0115);
 P_Pos =  0.6*K_ZG_Pos_Elegido*factorReductorDeEsfuerzo;
-I_Pos =  0.5*T_ZG_Pos_Elegido;
+I_Pos =  0.5*T_ZG_Pos_Elegido*0;
 D_Pos = 0.12*T_ZG_Pos_Elegido*0;
 motorConPIDPosicionFinal = feedback(pidController(P_Pos,I_Pos,D_Pos,s)*motorConPIDVelocidad*(1/s), 1);
-figure(3);
-step(feedback(K_ZG_Pos_Elegido*motorConPIDVelocidad*(1/s), 1), 3)
-figure(4);
-step(motorConPIDPosicionFinal, 3)
+%figure(3);
+%step(feedback(K_ZG_Pos_Elegido*motorConPIDVelocidad*(1/s), 1), 3)
+%figure(4);
+%step(motorConPIDPosicionFinal, 3)
 resultadoFinal = stepinfo(motorConPIDPosicionFinal);
 
 
