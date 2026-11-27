@@ -27,7 +27,7 @@ Kacker = acker(A, B, polosDeseados);
 Ak = A-B*Kacker;
 Bk = zeros(size(B));
 Ck = C;
-Dk = D;s
+Dk = D;
 sistemaControlado = ss(Ak, Bk, Ck, Dk);
 
 damp(sistemaControlado);
@@ -68,10 +68,10 @@ secuenciaSuave_valores(end) = 0;
 %% Valores numéricos
 %Valores de la carga
 g   = 9.8;
-dm  = 0.550061;
-dmc = 1.06911;
+dm  = 0.4502;
+dmc = 0.6335;
 Mm  = 18.911;
-Mc  = 0.6;
+Mc  = 132;
 Im = 6.69606;
 Ic = 168.015;
 fm = 0.002;

@@ -102,7 +102,7 @@ Se =    Se_prime*k_a*k_b*k_c*k_d*k_e*params.kf;
 % De Shigley pag 314:The slope of the load line shown is defined as Sa/Sm
 
 ShaftCrossArea = pi*(d/2)^2;
-PMI =  pi*(d^4)/64;%%Polar moment of inertia
+PMI =  pi*(d^4)/32;%%Polar moment of inertia
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%Esfuerzos de torsion%%%

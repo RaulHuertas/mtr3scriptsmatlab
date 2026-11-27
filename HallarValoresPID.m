@@ -89,8 +89,6 @@ disp("Soluciones iniciales(Control Posicion, bucle 1): ")
 disp(solucionesPos1);
 csvwrite('PIDPosiciónSim1.csv',solucionesPos1);
 
-
-
 %% Control de posición, bucle 2
 %rango = 40:0.5:50;
 rango = 0.1:0.5:30;
@@ -118,11 +116,8 @@ csvwrite('PIDPosiciónSim2.csv',solucionesPos2);
 %KCriticaPosicion = 41.5;
 KCriticaPosicion = 16.6;
 motorConPIDPosicionFinal = feedback(KCriticaPosicion*motorConPIDVelocidad*(1/s), 1);
-step(motorConPIDPosicionFinal, 10)
+%step(motorConPIDPosicionFinal, 10)
 resultadoFinal = stepinfo(motorConPIDPosicionFinal);
-
-
-
 
 %Calculos coeficientes del PID
 pVelocidad = znHallarKPOfPController(KiWElegido);
@@ -133,9 +128,6 @@ disp("Coeficiente P del PID de posición: ")
 disp(pPosicion)
 disp("Tiempo de subida final: ")
 disp(resultadoFinal.RiseTime)
-
-
-
 
 %% Funciones Ziegher Nichols
 function y = znHallarKPOfPController(KCr)

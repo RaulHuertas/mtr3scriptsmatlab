@@ -1,5 +1,5 @@
 function SF = calculate_weld_safety_factor_directional(F, theta_deg, L, z, d_eje, d_soporte, f_u,beta_w, gamma_M2)
-    d = sqrt((d_eje*d_eje+d_soporte*d_soporte)/2);
+    d = pi*sqrt( (d_eje*d_eje+d_soporte*d_soporte)/2 );
 
 
     % --- SECTION PROPERTIES CALCULATIONS ---
@@ -40,6 +40,7 @@ function SF = calculate_weld_safety_factor_directional(F, theta_deg, L, z, d_eje
     fprintf('A_w = %.2f mm\n', A_w);
     fprintf('W_w = %.2f mm\n', W_w);
 
+    fprintf('a_mm = %.2f mm\n',a);
     fprintf('d_throat_mm = %.2f mm\n', d);
     fprintf('N = %.2f N\n', N);
     fprintf('V = %.2f N\n', V);

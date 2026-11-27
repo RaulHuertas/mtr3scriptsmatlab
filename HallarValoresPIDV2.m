@@ -9,7 +9,7 @@ end
 s = tf('s');
 
 
-factorReductorDeEsfuerzo = 0.5;
+factorReductorDeEsfuerzo = 1.0;
 
 partA = 1/(Lm*s+Rm);
 partB = 1/(Jeq*s+Bm);
@@ -18,7 +18,7 @@ disp('Funcion de transferencia del motor:')
 disp(motor)
 %% Primer bucle, estimaciones iniciales de Ki
 %Se define el intervalo de los valores de Ki
-rango = 0.00:10:100;
+rango = 0.00:1000:10000;
 sRango = size(rango);
 %Se crea una tabla donde alamcenar resultados
 soluciones = zeros(sRango(2), 5);
@@ -43,7 +43,7 @@ disp(soluciones)
 
 
 %% Soluciones más refinadas 
-rango = 11200:100:11600;
+rango = 0:100:1000;
 sRango2 = size(rango);
 %Se crea una tabla donde alamcenar resultados
 soluciones2 = zeros(sRango2(2), 5);
@@ -65,19 +65,20 @@ end
 %Se muestra la tabla de resultados
 disp("Soluciones iniciales(Control Velocidad, bucle 2): ")
 disp(soluciones2)
-csvwrite('PIDVelocidadSim2.csv',soluciones2);
+writematrix(soluciones2, 'PIDVelocidadSim2.csv');
 %Se muestra la tabla de resultados
 %KiWElegido = 11600;
-K_ZG_W_Elegido = 80.0;
+K_ZG_W_Elegido = 100;
 T_ZG_W_Elegido = (0.0182-0.00621);
 P_W =  0.6*K_ZG_W_Elegido*factorReductorDeEsfuerzo;
 I_W =  0.5*T_ZG_W_Elegido*0;
 D_W = 0.12*T_ZG_W_Elegido*0;
-figure(1)
+%figure(1)
 %step(feedback(K_ZG_W_Elegido*(1)*motor,1),10)
 
-motorConPIDVelocidad = feedback(pidController(P_W,I_W,D_W,s)*motor,1);
-%figure(2)
+
+%motorConPIDVelocidad = feedback(pidController(P_W,I_W,D_W,s)*motor,1);
+%figure(1)
 %step(motorConPIDVelocidad, 10)
 
 
@@ -143,19 +144,36 @@ csvwrite('PIDPosiciónSim2.csv',solucionesPos2);
 KCriticaPosicion = 327.5;
 
 %KiWElegido = 11600;
-K_ZG_Pos_Elegido = 500.5;
+K_ZG_Pos_Elegido = 250.5;
 T_ZG_Pos_Elegido = (0.0255-0.0115);
 P_Pos =  0.6*K_ZG_Pos_Elegido*factorReductorDeEsfuerzo;
 I_Pos =  0.5*T_ZG_Pos_Elegido*0;
 D_Pos = 0.12*T_ZG_Pos_Elegido*0;
 motorConPIDPosicionFinal = feedback(pidController(P_Pos,I_Pos,D_Pos,s)*motorConPIDVelocidad*(1/s), 1);
-%figure(3);
-%step(feedback(K_ZG_Pos_Elegido*motorConPIDVelocidad*(1/s), 1), 3)
+figure(3);
+step(feedback(K_ZG_Pos_Elegido*motorConPIDVelocidad*(1/s), 1), 10)
+return
+
 %figure(4);
 %step(motorConPIDPosicionFinal, 3)
 resultadoFinal = stepinfo(motorConPIDPosicionFinal);
+disp("Función de transferencia del motor con PID de velocidad: ");
+disp(motorConPIDVelocidad);
+disp("Función de transferencia del motor con PID de posición: ");
+disp(motorConPIDPosicionFinal);
 
+disp("Ecuacion caracteristica PID de posición: ");
+figure(1)
+plotZerosYPolos(motorConPIDVelocidad)
+figure(2)
+plotZerosYPolos(motorConPIDPosicionFinal)
 
+errorEstacionarioPosicion_tf = 1/(1+P_Pos*motorConPIDVelocidad/s);
+disp("Error estacionario de posición: ");
+disp(errorEstacionarioPosicion_tf);
+errorEstacionarioPosicion = evalfr(errorEstacionarioPosicion_tf,0);
+disp("Valor del error estacionario de posición(%): ");
+disp(num2str(errorEstacionarioPosicion*100, 12));
 
 %Calculos coeficientes del PID
 disp("Valores criticos control de velocidad: ")
@@ -174,7 +192,10 @@ disp(I_Pos)
 disp(D_Pos)
 disp("Tiempo de subida final: ")
 disp(resultadoFinal.RiseTime)
-disp("Planta final: ")
+errorEstacionario = abs(1 - dcgain(motorConPIDPosicionFinal));
+disp("Error estacionario: ")
+disp(errorEstacionario)
+disp("Planta final(Incluyendo controladores): ")
 disp(motorConPIDPosicionFinal)
 
 polosFinales = pole(motorConPIDPosicionFinal);
@@ -184,15 +205,3 @@ if isstable(motorConPIDPosicionFinal)
 else
     disp('The system is unstable');
 end
-
-%% Funciones Ziegher Nichols
-function y = znHallarKPOfPController(KCr)
-    y = 0.5*KCr;
-end
-
-
-function [P,I] = znHallarKPIOfPIController(KCr, Tcr)
-    P = 0.45*KCr;
-    I = 0.45*Tcr;
-end
-
