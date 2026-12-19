@@ -1,6 +1,6 @@
 clc;
-clear;
-clear all;
+
+
 definirParametrosMotorElectroCraftDPP728V120_v3
 HallarValoresPIDV2
 global dc;
@@ -8,7 +8,6 @@ global anguloPuntoOperacion;
 dc = -0.15;
 anguloPuntoOperacion = deg2rad(-9);
 anguloPuntoOperacion = 0;
-
 
 modelo = 'ModeloPlanta';
 load_system(modelo);
@@ -21,11 +20,14 @@ matriz_controlabilidad = ctrb(A, B);
 disp('Rango de matriz de controlabilidad')
 rank(matriz_controlabilidad)
 
+
 figure(1)
-bode(sys);
-
-%changing 
-
+opts = bodeoptions;
+opts.TickLabel.FontSize = 20; % Axis numbers (ticks)
+opts.XLabel.FontSize    = 20; % Frequency label
+opts.YLabel.FontSize    = 20; % Magnitude & Phase labels
+opts.Title.FontSize     = 20;% Plot title
+bode(sys, opts);
 return
 
 dcValores = linspace(-0.15, 0.15, 10);

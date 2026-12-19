@@ -1,7 +1,6 @@
-
 clc
-clear
 close all
+
 A = [0 1; 0 0];
 B = [0 ; 1];
 C = [ 1 0 ; 0 1];
@@ -108,20 +107,11 @@ fprintf('Jeq = %.6g\n', Jeq);
 %disp('Jeq', Jeq)
 
 %% Funciones auxiliares
-function observableQ = esObservableQ(A,C)
-    observableQ = (rank(obsv(A,C))==length(A));
-end
 
-function controlableQ = esControlableQ(A,B)
-    controlableQ = (rank(ctrb(A,B))==length(A));
-end
+
 
 function nm = newtonCMToNewtonM(units)
     nm = units*0.01;
-end
-
-function kgm2 = gramsCM2ToKgMeters2(units)
-    kgm2 = units*(1/1000.0)*(1/10000.0);
 end
 
 function VH = VoltagePerKRPMToVoltagePerRadS(units)
