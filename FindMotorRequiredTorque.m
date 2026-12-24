@@ -25,8 +25,7 @@ requiredMotorTorque_z  = requiredMotorTorqueZaccarian( ...
     max_ang_speed,...
     n...
 );
-motor_speed_engine = radps2rpm(max_ang_speed*n);
-motor_speed_engine_rpm = radps2rpm(motor_speed_engine);
+motor_speed_engine_rpm = radps2rpm(max_ang_speed*n);
 max_static_power = torque_load * max_ang_speed;
 k_safety_factor = 1.5;
 max_static_power_required = max_static_power*k_safety_factor;
