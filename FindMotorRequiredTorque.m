@@ -27,7 +27,7 @@ requiredMotorTorque_z  = requiredMotorTorqueZaccarian( ...
 );
 motor_speed_engine_rpm = radps2rpm(max_ang_speed*n);
 max_static_power = torque_load * max_ang_speed;
-k_safety_factor = 1.5;
+k_safety_factor = 1.25;
 max_static_power_required = max_static_power*k_safety_factor;
 requiredMotorTorque_z_top = subs(requiredMotorTorque_z,J,1.23e-3)*k_safety_factor;
 
@@ -48,6 +48,9 @@ xlabel('Relacion de Cambios(n)');
 ylabel('Torque requerido(Tm)');
 set(gca, 'FontSize', 22);
 %%yline([10, 6, 2]);
+
+return;
+
 yyaxis right;
 plot(n_values, int32(requiredMotorRPM_z_top_solutions), '-s');
 
