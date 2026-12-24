@@ -48,8 +48,14 @@ grid on;
 xlabel('Relacion de Cambios(n)');
 ylabel('Torque requerido(Tm)');
 set(gca, 'FontSize', 22);
-yline([10, 6, 2]);
+%%yline([10, 6, 2]);
 yyaxis right;
-plot(n_values, double(requiredMotorRPM_z_top_solutions), '-s');
-ylabel('RPM de motor');
+plot(n_values, int32(requiredMotorRPM_z_top_solutions), '-s');
 
+ax = gca;
+ax.YAxis(2).Exponent = 0;
+ytickformat('%.0f');
+
+%set(findall(gca, 'Type', 'Line'), 'LineWidth', 3);
+ylabel('RPM de motor');
+%set(findall(gca, 'Type', 'Line'), 'LineWidth', 3);
